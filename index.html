@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>くおん堂鍼灸整骨院 — 脊柱管狭窄症専門の整体院</title>
+<link rel="stylesheet" href="ds/colors_and_type.css">
+<style>
+  /* ============ Page Shell ============ */
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #efe9d3;
+    font-family: var(--font-sans);
+    color: var(--ink-900);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt";
+  }
+  .lp {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--cream-100);
+    position: relative;
+    box-shadow: 0 0 60px rgba(83,64,30,.08);
+  }
+
+  /* ============ tokens used widely ============ */
+  :root {
+    --orange: #E55A2B;
+    --orange-soft: #FBE5DA;
+    --tan: #d8c178;
+    --paper-warm: #FFFCEF;
+  }
+
+  .sec { padding: 32px 18px; position: relative; }
+  .sec--paper { background: var(--paper-warm); }
+  .sec--cream1 { background: var(--cream-100); }
+  .sec--cream2 { background: var(--cream-200); }
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+  .reveal.is-in { opacity: 1; transform: translateY(0); }
+
+  /* ============ Header bar ============ */
+  .topbar {
+    background: var(--ink-900);
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 8px 14px;
+    gap: 8px;
+    font-family: var(--font-display);
+  }
+  .topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .topbar__brand .mark {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    flex: none;
+  }
+  .topbar__brand .mark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .topbar__brand .tag {
+    display: inline-block;
+    border: 1px solid #fff;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: 500;
+    margin-left: 2px;
+    letter-spacing: .06em;
+  }
+  .topbar__meta {
+    text-align: right;
+    font-size: 10px;
+    line-height: 1.4;
+    color: #f4eedb;
+    font-weight: 500;
+  }
+  .topbar__meta .stars { color: #f4c430; letter-spacing: 1px; font-size: 10px; }
+  .topbar__meta b { font-weight: 700; color: #fff; }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    background: #ffffff;
+    padding: 0 0 22px;
+    overflow: hidden;
+  }
+  .hero__fv { display: block; width: 100%; }
+  .hero__fv img { display: block; width: 100%; height: auto; }
+  .hero > .patients,
+  .hero > .ribbon,
+  .hero > .features,
+  .hero > .price-block,
+  .hero > .cta-stack { margin-left: 18px; margin-right: 18px; }
+  .hero > .ribbon { margin-left: 0; margin-right: 0; }
+
+  .bubble {
+    display: inline-block;
+    background: transparent;
+    color: var(--ink-900);
+    padding: 4px 18px 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .04em;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .bubble::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1.6px solid var(--ink-900);
+    border-radius: 50% / 60%;
+    pointer-events: none;
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    left: 24px; bottom: -7px;
+    width: 14px; height: 14px;
+    background: transparent;
+    border-right: 1.6px solid var(--ink-900);
+    border-bottom: 1.6px solid var(--ink-900);
+    transform: rotate(45deg) skew(-6deg, -6deg);
+    border-bottom-right-radius: 6px;
+  }
+
+  .hero__head {
+    font-family: var(--font-display);
+    color: var(--ink-900);
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+  .hero__head .line-big {
+    display: block;
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: .005em;
+    margin-bottom: 4px;
+  }
+  .hero__head .line-sub {
+    display: block;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: .005em;
+    line-height: 1.5;
+  }
+  .hero__head .em {
+    color: var(--green-600);
+    position: relative;
+    display: inline-block;
+  }
+  .hero__head .line-big .em::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 4px;
+    background-image: radial-gradient(circle, var(--green-600) 0 1.6px, transparent 2px);
+    background-size: 8px 4px;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+
+  .hero__photo {
+    margin: 18px auto 16px;
+    width: 86%;
+    aspect-ratio: 3/4;
+    max-width: 360px;
+  }
+  .hero__photo image-slot { width: 100%; height: 100%; --is-radius: 0; }
+  .hero__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; display: block; background: transparent; }
+
+  .hero__stats {
+    background: #fefbed;
+    border: 1px solid #e6d59d;
+    border-radius: 6px;
+    padding: 14px 10px;
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .laurel {
+    width: 140px; height: 140px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 164 164'><g fill='%23c89a2a'><ellipse cx='30' cy='130' rx='14' ry='5.5' transform='rotate(45 30 130)'/><ellipse cx='14' cy='114' rx='14' ry='5.5' transform='rotate(62 14 114)'/><ellipse cx='4' cy='95' rx='14' ry='5.5' transform='rotate(78 4 95)'/><ellipse cx='0' cy='72' rx='14' ry='5.5' transform='rotate(95 0 72)'/><ellipse cx='4' cy='49' rx='14' ry='5.5' transform='rotate(110 4 49)'/><ellipse cx='14' cy='30' rx='14' ry='5.5' transform='rotate(125 14 30)'/><ellipse cx='30' cy='14' rx='14' ry='5.5' transform='rotate(140 30 14)'/><ellipse cx='110' cy='130' rx='14' ry='5.5' transform='rotate(-45 110 130)'/><ellipse cx='126' cy='114' rx='14' ry='5.5' transform='rotate(-62 126 114)'/><ellipse cx='136' cy='95' rx='14' ry='5.5' transform='rotate(-78 136 95)'/><ellipse cx='140' cy='72' rx='14' ry='5.5' transform='rotate(-95 140 72)'/><ellipse cx='136' cy='49' rx='14' ry='5.5' transform='rotate(-110 136 49)'/><ellipse cx='126' cy='30' rx='14' ry='5.5' transform='rotate(-125 126 30)'/><ellipse cx='110' cy='14' rx='14' ry='5.5' transform='rotate(-140 110 14)'/></g></svg>");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    color: #6a4a17;
+    font-family: var(--font-display);
+    position: relative;
+  }
+  .laurel::before, .laurel::after { content: none; }
+  .laurel .l-small { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #6a4a17; }
+  .laurel .l-big {
+    font-size: 19px;
+    font-weight: 900;
+    color: #6a4a17;
+    line-height: 1.05;
+    margin: 2px 0 1px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+  .laurel .l-big::after { content: "人"; font-size: 11px; font-weight: 700; }
+  .laurel .l-unit { display: none; }
+  .laurel .l-stars { color: #d4a02a; font-size: 9px; letter-spacing: 2px; margin-top: 4px; }
+  .laurel .l-foot { font-size: 10px; font-weight: 700; color: #6a4a17; margin-top: 2px; letter-spacing: .04em; }
+
+  .hero__stats-text {
+    font-family: var(--font-display);
+    color: var(--ink-900);
+    line-height: 1.45;
+  }
+  .hero__stats-text .pre {
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .hero__stats-text .big {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .hero__stats-text .ul {
+    color: var(--orange);
+    position: relative;
+    display: inline-block;
+  }
+  .hero__stats-text .ul::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+  }
+  .hero__stats-text .ul--green { color: var(--green-600); }
+  .hero__stats-text .ul--green::after { background: var(--green-600); }
+
+  .hero__specialty {
+    display: block;
+    margin-top: 12px;
+    background: var(--green-600);
+    color: #fff;
+    text-align: center;
+    padding: 14px 10px;
+    border-radius: 4px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: .04em;
+    text-decoration: none;
+  }
+
+  /* ============ Patient photo ============ */
+  .patients {
+    margin-top: 18px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .patients img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ============ Ribbon ============ */
+  .ribbon {
+    margin-top: 24px;
+    background: linear-gradient(180deg, #efe6c2 0%, #e8dcae 100%);
+    color: #6a4a17;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 19px;
+    padding: 12px 8px;
+    position: relative;
+    letter-spacing: .04em;
+  }
+  .ribbon::before, .ribbon::after {
+    content: "";
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 14px; height: 100%;
+    background: var(--tan);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .ribbon::before { left: 0; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .ribbon::after { right: 0; }
+  .ribbon .big { font-size: 24px; color: #b58a2a; margin: 0 2px; }
+
+  /* ============ Feature pills ============ */
+  .features {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .feature {
+    background: var(--paper);
+    border: 1.5px solid var(--green-500);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .feature image-slot {
+    width: 100%;
+    aspect-ratio: 4/3;
+    --is-radius: 0;
+  }
+  .feature img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: var(--cream-200); }
+  .feature__label {
+    background: var(--cream-100);
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 12px;
+    padding: 6px 4px;
+    line-height: 1.3;
+  }
+  .features__plus {
+    text-align: center;
+    color: var(--green-600);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 22px;
+  }
+
+  /* ============ Price ============ */
+  .price-block {
+    margin-top: 18px;
+    text-align: center;
+  }
+  .price-block__head {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink-900);
+    margin-bottom: 6px;
+  }
+  .price-block__head .strike {
+    text-decoration: line-through;
+    text-decoration-color: #c93a3a;
+    text-decoration-thickness: 2px;
+  }
+  .price-line {
+    display: inline-grid;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+  }
+  .price-line__limit {
+    border: 2px solid var(--ink-900);
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 14px;
+    text-align: center;
+    padding: 6px 4px;
+    line-height: 1.15;
+    border-radius: 4px;
+    width: 56px;
+  }
+  .price-line__limit .a1, .price-line__limit .a2 { display: block; }
+  .price-line__value {
+    font-family: var(--font-display);
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    display: flex;
+    align-items: baseline;
+  }
+  .price-line__value .num { font-size: 50px; letter-spacing: -.02em; }
+  .price-line__value .yen { font-size: 22px; margin-left: 4px; color: var(--ink-900); font-weight: 900; }
+  .price-line__badge {
+    width: 64px; height: 64px;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 1;
+    margin-left: -6px;
+    position: relative;
+    transform: rotate(8deg);
+    box-shadow: 0 2px 0 #b34419;
+  }
+  .price-line__badge::before {
+    content: "";
+    position: absolute;
+    left: -8px; top: 28px;
+    width: 0; height: 0;
+    border: 8px solid transparent;
+    border-right-color: var(--orange);
+  }
+  .price-line__badge .b1 { font-size: 16px; }
+  .price-line__badge .b2 { font-size: 12px; margin-top: 2px; }
+
+  /* ============ CTAs ============ */
+  .cta-stack {
+    margin-top: 18px;
+  }
+  .cta-mini {
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink-900);
+    margin: 14px 0 8px;
+  }
+  .cta-mini::before, .cta-mini::after {
+    content: "";
+    display: inline-block;
+    width: 1.5px; height: 14px;
+    background: var(--ink-700);
+    vertical-align: middle;
+    margin: 0 12px;
+  }
+  .cta-mini::before { transform: rotate(-20deg); }
+  .cta-mini::after { transform: rotate(20deg); }
+
+  .btn-wide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 19px;
+    padding: 16px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    letter-spacing: .02em;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .btn-wide:hover { transform: translateY(-1px); }
+  .btn-wide:active { transform: translateY(2px); }
+  .btn-wide--line {
+    background: var(--line-green);
+    box-shadow: var(--shadow-cta-line);
+  }
+  .btn-wide--tel {
+    background: var(--orange);
+    box-shadow: 0 4px 0 #b34419, 0 6px 14px rgba(229,90,43,.25);
+  }
+  .btn-wide__icon img { width: 24px; height: 24px; display: block; }
+  .btn-wide__icon--tel img { filter: brightness(0) invert(1); width: 20px; height: 20px; }
+  .btn-wide__icon--line {
+    background: #fff;
+    border-radius: 50%;
+    padding: 2px;
+    display: inline-flex;
+  }
+  .btn-wide__icon--line img { width: 22px; height: 22px; }
+  .btn-wide .chev { margin-left: auto; font-size: 18px; font-weight: 900; }
+
+  /* ============ Section header (orange band) ============ */
+  .sec-head {
+    text-align: center;
+    margin-bottom: 18px;
+    font-family: var(--font-display);
+  }
+  .sec-head__tag {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 14px;
+    letter-spacing: .04em;
+    margin-bottom: 8px;
+  }
+  .sec-head__title {
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--ink-900);
+    line-height: 1.4;
+  }
+  .sec-head__title .hl {
+    background: linear-gradient(transparent 60%, #ffe27a 60% 92%, transparent 92%);
+    padding: 0 2px;
+  }
+  .sec-head__title .uline {
+    border-bottom: 3px solid var(--orange);
+    padding-bottom: 1px;
+  }
+
+  /* ============ Concern list ============ */
+  .concern-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    border: 1.5px solid var(--ink-100);
+    border-radius: 10px;
+    padding: 8px 16px;
+  }
+  .concern-list li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: start;
+    gap: 10px;
+    padding: 14px 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-900);
+    line-height: 1.55;
+    border-bottom: 1.5px dashed var(--ink-300);
+  }
+  .concern-list li:last-child { border-bottom: none; }
+  .concern-list li::before {
+    content: "";
+    display: block;
+    width: 22px; height: 22px;
+    background: url('ds/icon-check-circle.svg') center/contain no-repeat;
+    margin-top: 1px;
+    filter: hue-rotate(-50deg) saturate(2);
+  }
+  .concern-list--orange li::before {
+    filter: none;
+    background: var(--orange);
+    border-radius: 50%;
+    -webkit-mask: url('ds/icon-check.svg') center/14px no-repeat;
+            mask: url('ds/icon-check.svg') center/14px no-repeat;
+    background: var(--orange);
+  }
+
+  /* fallback - render orange check via inline */
+  .concern-list--orange li {
+    grid-template-columns: 22px 1fr;
+  }
+  .concern-list--orange li::before {
+    content: "✓";
+    background: none;
+    -webkit-mask: none; mask: none;
+    color: var(--orange);
+    font-size: 18px;
+    font-weight: 900;
+    text-align: center;
+    line-height: 22px;
+    width: 22px; height: 22px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============ Thought-bubble photo block ============ */
+  .thinking {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px;
+    margin-top: 22px;
+    align-items: center;
+    position: relative;
+  }
+  .thinking__photo { width: 130px; aspect-ratio: 4/5; }
+  .thinking__photo image-slot { width: 100%; height: 100%; --is-radius: 10px; }
+  .thinking__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; background: var(--cream-200); }
+  .thinking__bubbles { display: flex; flex-direction: column; gap: 8px; }
+  .bubble-cloud {
+    background: var(--paper);
+    border: 1.5px solid var(--ink-700);
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink-900);
+    line-height: 1.5;
+    position: relative;
+  }
+  .bubble-cloud .red { color: var(--orange); }
+  .bubble-cloud::before {
+    content: "";
+    position: absolute;
+    bottom: -8px; left: -10px;
+    width: 14px; height: 14px;
+    background: var(--paper);
+    border-left: 1.5px solid var(--ink-700);
+    border-bottom: 1.5px solid var(--ink-700);
+    border-radius: 0 0 0 8px;
+    transform: rotate(20deg);
+  }
+  .bubble-cloud::after {
+    content: "";
+    position: absolute;
+    bottom: -14px; left: -18px;
+    width: 6px; height: 6px;
+    background: var(--paper);
+    border: 1.5px solid var(--ink-700);
+    border-radius: 50%;
+  }
+
+  /* ============ "結果的に" arrow banner ============ */
+  .arrow-banner {
+    margin: 22px auto 16px;
+    text-align: center;
+  }
+  .arrow-banner__chip {
+    display: inline-block;
+    background: var(--ink-900);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 14px;
+    padding: 6px 22px;
+    position: relative;
+  }
+  .arrow-banner__chip::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -10px;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border: 10px solid transparent;
+    border-top-color: var(--ink-900);
+  }
+
+  /* ============ Pain-origin section ============ */
+  .origin {
+    text-align: center;
+    margin-top: 14px;
+  }
+  .origin__line1 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    color: var(--ink-700);
+    font-weight: 700;
+  }
+  .origin__line2 {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--ink-900);
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .origin__keyword {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 34px;
+    color: var(--orange);
+    letter-spacing: .04em;
+    position: relative;
+    display: inline-block;
+    line-height: 1.2;
+  }
+  .origin__keyword::after {
+    content: "";
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 6px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 8' fill='none' stroke='%23E55A2B' stroke-width='2'><path d='M0 4 Q 5 0 10 4 T 20 4 T 30 4 T 40 4 T 50 4 T 60 4'/></svg>") repeat-x;
+    background-size: 30px 6px;
+  }
+  .origin__after {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-900);
+    margin-top: 4px;
+  }
+  .origin__caption {
+    font-size: 13px;
+    color: var(--ink-700);
+    line-height: 1.7;
+    margin-top: 8px;
+  }
+
+  /* ============ FJT-style banner (くおん堂の独自施術) ============ */
+  .promise-final {
+    margin-top: 22px;
+    background:
+      linear-gradient(180deg, rgba(255,225,180,.45) 0%, rgba(255,225,180,0) 100%),
+      var(--cream-100);
+    padding: 16px 14px 18px;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .promise-final__pre {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink-700);
+  }
+  .promise-final__pre::before, .promise-final__pre::after {
+    content: "";
+    display: inline-block;
+    width: 1.5px; height: 14px;
+    background: var(--ink-700);
+    vertical-align: middle;
+    margin: 0 8px;
+  }
+  .promise-final__pre::before { transform: rotate(-20deg); }
+  .promise-final__pre::after { transform: rotate(20deg); }
+  .promise-final__chips {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 6px 0 8px;
+  }
+  .promise-final__chip {
+    border: 1.5px solid var(--ink-900);
+    background: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+  .promise-final__x {
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--ink-900);
+  }
+  .promise-final__name {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .promise-final__brand {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--green-700);
+    margin-bottom: 4px;
+  }
+  .promise-final__cta {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--orange);
+  }
+
+  /* ============ Recovery promise band (with photo) ============ */
+  .recovery {
+    margin-top: 24px;
+    background: linear-gradient(180deg, #d9ebd7 0%, #c9e2c5 100%);
+    border-radius: 14px;
+    padding: 18px 16px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .recovery__tag {
+    display: inline-block;
+    background: var(--paper);
+    border: 1.5px solid var(--green-500);
+    color: var(--green-700);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .recovery__head {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-900);
+  }
+  .recovery__head .green-u {
+    border-bottom: 3px solid var(--green-600);
+    padding-bottom: 1px;
+  }
+  .recovery__photo {
+    width: 130px; aspect-ratio: 4/5;
+    float: right;
+    margin: 4px 0 6px 14px;
+  }
+  .recovery__photo image-slot { width: 100%; height: 100%; --is-radius: 12px; }
+  .recovery__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; background: var(--cream-200); }
+
+  /* ============ Testimonials ============ */
+  .testi-head {
+    text-align: center;
+    margin: 12px 0 18px;
+    font-family: var(--font-display);
+  }
+  .testi-head__tag {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    padding: 4px 14px;
+    font-size: 12px;
+    letter-spacing: .04em;
+    margin-bottom: 6px;
+  }
+  .testi-head__title {
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--ink-900);
+  }
+  .testi-head__title .num {
+    font-size: 28px;
+    color: var(--green-700);
+  }
+
+  .testi {
+    background: var(--paper);
+    border: 1px solid var(--cream-300);
+    border-radius: 8px;
+    padding: 14px 14px 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .testi__photo {
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin-bottom: 12px;
+  }
+  .testi__photo image-slot { width: 100%; height: 100%; --is-radius: 6px; }
+  .testi__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; border-radius: 6px; display: block; background: var(--cream-200); }
+  .testi__meta {
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--ink-900);
+    margin-bottom: 4px;
+  }
+  .testi__meta .age { color: var(--ink-700); margin-right: 6px; }
+  .testi__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--ink-900);
+    line-height: 1.45;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .testi__body {
+    font-size: 12.5px;
+    color: var(--ink-700);
+    line-height: 1.75;
+  }
+
+  /* ============ Recommend (推薦の声) ============ */
+  .recom-section { padding: 36px 18px 32px; }
+  .recom-section__title {
+    text-align: center;
+    font-family: var(--font-mincho);
+    font-weight: 700;
+    font-size: 26px;
+    color: var(--ink-900);
+    letter-spacing: .08em;
+    margin: 0 0 24px;
+    line-height: 1.4;
+  }
+  .recom-card-v2 {
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 22px 20px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: 16px;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(83,64,30,.06);
+  }
+  .recom-card-v2:last-child { margin-bottom: 0; }
+  .recom-card-v2__text {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-900);
+    letter-spacing: .04em;
+  }
+  .recom-card-v2__rule {
+    height: 2px;
+    background: var(--orange);
+    margin: 14px 0 12px;
+  }
+  .recom-card-v2__role {
+    font-family: var(--font-mincho);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink-700);
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: .04em;
+  }
+  .recom-card-v2__name {
+    font-family: var(--font-mincho);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink-900);
+    text-align: center;
+    margin-top: 2px;
+    letter-spacing: .04em;
+  }
+  .recom-card-v2__photo {
+    width: 110px;
+    aspect-ratio: 3/4;
+  }
+  .recom-card-v2__photo image-slot {
+    width: 100%; height: 100%;
+    --is-radius: 4px;
+  }
+  .recom-card-v2__photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+    background: var(--cream-200);
+  }
+
+  @media (max-width: 380px) {
+    .recom-section__title { font-size: 22px; }
+    .recom-card-v2 { grid-template-columns: 1fr 92px; padding: 18px 16px; }
+    .recom-card-v2__text { font-size: 16px; }
+    .recom-card-v2__photo { width: 92px; }
+  }
+
+  /* ============ Recommend (推薦の声) — old ============ */
+  .recom-head {
+    text-align: center;
+    margin: 0 0 14px;
+  }
+  .recom-head__tag {
+    display: inline-block;
+    border: 1px solid var(--ink-900);
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 3px 10px;
+    margin-bottom: 8px;
+  }
+  .recom-head__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    color: var(--ink-900);
+    letter-spacing: .04em;
+  }
+  .recom-head__title::before, .recom-head__title::after {
+    content: "—";
+    color: var(--ink-700);
+    margin: 0 14px;
+    font-weight: 400;
+  }
+  .recom-card {
+    background: var(--cream-200);
+    border-radius: 6px;
+    padding: 16px 14px 14px;
+    margin-bottom: 14px;
+  }
+  .recom-card__top {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .recom-card__photo { width: 110px; aspect-ratio: 4/3; }
+  .recom-card__photo image-slot { width: 100%; height: 100%; --is-radius: 4px; }
+  .recom-card__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; display: block; background: var(--cream-200); }
+  .recom-card__role-wrap { text-align: center; }
+  .recom-card__role {
+    display: inline-block;
+    border-top: 1px solid var(--ink-700);
+    border-bottom: 1px solid var(--ink-700);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 0;
+    margin: 0 auto 6px;
+    color: var(--ink-900);
+    line-height: 1.4;
+    min-width: 130px;
+  }
+  .recom-card__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--ink-900);
+    letter-spacing: .04em;
+  }
+  .recom-card__body {
+    font-size: 13px;
+    color: var(--ink-900);
+    line-height: 1.75;
+  }
+
+  /* ============ INSTRUCTOR / TRUST ============ */
+  .instructor-block {
+    text-align: center;
+  }
+  .instructor-block__head {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 26px;
+    line-height: 1.45;
+    color: var(--ink-900);
+    letter-spacing: .02em;
+    display: inline-block;
+    position: relative;
+    margin: 0 auto 22px;
+    padding-bottom: 14px;
+  }
+  .instructor-block__head::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 10px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'><path d='M2 8 C 30 -2, 60 14, 100 6 S 170 -2, 198 8' fill='none' stroke='%23E55A2B' stroke-width='3' stroke-linecap='round'/></svg>");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+  .instructor-block__photo {
+    width: 100%;
+    aspect-ratio: 16/9;
+    margin: 0 auto 26px;
+    max-width: 480px;
+  }
+  .instructor-block__photo image-slot {
+    width: 100%;
+    height: 100%;
+    --is-radius: 4px;
+  }
+  .instructor-block__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+  .instructor-block__lede {
+    font-family: var(--font-mincho);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.75;
+    color: var(--ink-900);
+    letter-spacing: .04em;
+    margin: 0 auto 26px;
+    max-width: 480px;
+  }
+  .instructor-block__lede .em {
+    color: #c93a3a;
+    font-weight: 700;
+  }
+  .instructor-block__lede .em-mark {
+    font-family: var(--font-mincho);
+  }
+  .instructor-block__frame {
+    position: relative;
+    padding: 28px 22px;
+    margin: 0 auto;
+    max-width: 480px;
+    border-top: 1px solid var(--ink-900);
+    border-bottom: 1px solid var(--ink-900);
+  }
+  .instructor-block__frame::before,
+  .instructor-block__frame::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    background: var(--ink-900);
+  }
+  .instructor-block__frame::before {
+    left: 8px;
+    top: -10px;
+    bottom: -10px;
+  }
+  .instructor-block__frame::after {
+    right: 8px;
+    top: -10px;
+    bottom: -10px;
+  }
+  .instructor-block__quote {
+    font-family: var(--font-mincho);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.85;
+    color: var(--ink-900);
+    letter-spacing: .04em;
+    margin: 0;
+  }
+  @media (max-width: 380px) {
+    .instructor-block__head { font-size: 22px; }
+    .instructor-block__lede { font-size: 18px; }
+    .instructor-block__quote { font-size: 18px; }
+    .instructor-block__frame { padding: 22px 18px; }
+  }
+
+  /* ============ STEPS ============ */
+  .steps-intro {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .steps-intro__pre {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--ink-900);
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .steps-intro__head {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 40px;
+    color: var(--orange);
+    line-height: 1.25;
+  }
+  .step {
+    background: var(--paper);
+    border: 1px solid var(--cream-300);
+    border-radius: 4px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .step__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+  }
+  .step__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 17px;
+    color: var(--ink-900);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .step__photo {
+    width: 100%;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--cream-200);
+  }
+  .step__photo image-slot { width: 100%; height: auto; display: block; --is-radius: 4px; }
+  .step__photo img { width: 100%; height: auto; display: block; border-radius: 4px; background: var(--cream-200); }
+  .step__body {
+    font-size: 13px;
+    color: var(--ink-700);
+    line-height: 1.8;
+  }
+  .step__arrow {
+    text-align: center;
+    margin: -6px 0 6px;
+    color: var(--orange);
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  /* ============ Final CTA ============ */
+  .sec--final {
+    background: linear-gradient(180deg, var(--cream-200) 0%, #e8dcae 100%);
+    padding-bottom: 28px;
+  }
+  .endnote {
+    text-align: center;
+    color: var(--ink-500);
+    font-family: var(--font-mincho);
+    font-size: 11px;
+    letter-spacing: .2em;
+    padding: 18px 20px 26px;
+  }
+
+  /* ============ Narrow phone responsive ============ */
+  @media (max-width: 380px) {
+    .sec { padding: 28px 14px; }
+    .hero { padding: 14px 14px 18px; }
+    .hero__head { font-size: 22px; }
+    .hero-emph__text { font-size: 14px; padding: 8px 10px; }
+    .hero-emph__tag { font-size: 13px; padding: 8px 8px; }
+    .laurel-row { grid-template-columns: 92px 1fr; }
+    .laurel { width: 92px; height: 92px; }
+    .laurel .l-big { font-size: 18px; }
+    .sub-head__main { font-size: 19px; }
+    .sub-head__main .ac { font-size: 22px; }
+    .sub-head__pill { font-size: 14px; padding: 7px 18px; }
+    .price-line__value .num { font-size: 42px; }
+    .price-line__badge { width: 56px; height: 56px; }
+    .btn-wide { font-size: 16px; padding: 14px 12px; }
+    .sec-head__title { font-size: 21px; }
+    .testi-head__title { font-size: 19px; }
+    .testi-head__title .num { font-size: 24px; }
+    .testi__title { font-size: 14px; }
+    .steps-intro__head { font-size: 34px; }
+    .steps-intro__pre { font-size: 17px; }
+    .step__title { font-size: 15px; }
+    .recom-head__title { font-size: 20px; }
+    .recom-card__top { grid-template-columns: 90px 1fr; }
+    .recom-card__photo { width: 90px; }
+    .recom-card__name { font-size: 18px; }
+    .thinking { grid-template-columns: 110px 1fr; }
+    .thinking__photo { width: 110px; }
+    .origin__keyword { font-size: 28px; }
+    .ribbon { font-size: 17px; }
+    .ribbon .big { font-size: 21px; }
+  }
+
+  /* ============ Shop info ============ */
+  .shop-info { background: var(--cream-100); padding: 32px 18px 28px; }
+  .shop-info__title {
+    text-align: center;
+    font-family: var(--font-mincho);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--ink-900);
+    letter-spacing: .08em;
+    margin: 0 0 18px;
+  }
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink-900);
+    margin-bottom: 14px;
+  }
+  .info-table th,
+  .info-table td {
+    border: 1px solid #e6dec1;
+    padding: 10px 6px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .info-table thead th {
+    background: var(--orange);
+    color: #fff;
+    font-weight: 700;
+    padding: 12px 4px;
+    font-size: 14px;
+  }
+  .info-table tbody th {
+    background: var(--paper);
+    font-weight: 700;
+    width: 30%;
+    font-size: 13px;
+  }
+  .info-table .dot { font-size: 14px; }
+  .info-table .small { font-size: 11px; line-height: 1.4; display: inline-block; }
+  .shop-info__parking {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink-900);
+    line-height: 1.6;
+    margin: 0 0 18px;
+  }
+  .shop-info__building {
+    width: 100%;
+    margin: 0 0 22px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .shop-info__building img { display: block; width: 100%; height: auto; }
+  .shop-info__map {
+    width: 100%;
+    aspect-ratio: 4/3;
+    margin: 14px 0 22px;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .shop-info__map iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .shop-info__map-link {
+    text-align: right;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    margin: -10px 0 18px;
+  }
+  .shop-info__map-link a {
+    color: var(--green-700);
+    text-decoration: underline;
+  }
+  .shop-detail {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: var(--ink-900);
+  }
+  .shop-detail th,
+  .shop-detail td {
+    border: 1px solid #e6dec1;
+    padding: 14px 14px;
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.55;
+  }
+  .shop-detail th {
+    background: var(--orange);
+    color: #fff;
+    font-weight: 700;
+    width: 38%;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  @media (max-width: 380px) {
+    .shop-info__title { font-size: 24px; }
+    .info-table { font-size: 12.5px; }
+    .info-table thead th { font-size: 13px; }
+    .info-table th, .info-table td { padding: 8px 4px; }
+    .shop-detail { font-size: 12.5px; }
+    .shop-detail th, .shop-detail td { padding: 11px 10px; }
+  }
+
+  @media (min-width: 481px) {
+    body { padding: 24px 0; }
+    .lp { border-radius: 18px; overflow: hidden; }
+  }
+</style>
+</head>
+<body>
+<main class="lp" data-screen-label="01 LP">
+
+  <!-- ============ Top Bar ============ -->
+  <div class="topbar">
+    <div class="topbar__brand">
+      <span class="mark"><img src="images/logo.gif" alt="くおん堂"></span>
+      くおん堂鍼灸整骨院
+      <span class="tag">脊柱管狭窄症専門</span>
+    </div>
+    <div class="topbar__meta">
+      <div><b>多くの脊柱管狭窄症が症状を改善！</b></div>
+      <div>完全予約制 / 駐車場あり</div>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-screen-label="Hero">
+    <div class="hero__fv">
+      <img src="images/hero-fv.png" alt="どこ行っても治らない 強い痺れと歩くのも辛い痛み もう病院や整体院探しを最後にしたいあなたへ／延べ54,329人が効果を実感／重症の脊柱管狭窄症がたった3ヶ月で痛みと痺れがゼロになる／脊柱管狭窄症専門の整体院">
+    </div>
+
+    <!-- patient mosaic -->
+    <div class="patients">
+      <img src="images/patients.png" alt="たくさんの患者様の笑顔">
+    </div>
+
+    <!-- 5名限定 ribbon -->
+    <div class="ribbon">毎月<span class="big">5</span>名様限定</div>
+
+    <!-- features -->
+    <div class="features">
+      <div class="feature">
+        <img id="feat-1" src="images/step1-spine.jpg" alt="施術風景">
+        <div class="feature__label">根本原因への<br>アプローチ</div>
+      </div>
+      <div class="features__plus">+</div>
+      <div class="feature">
+        <img id="feat-2" src="images/step3-treat.png" alt="優しい施術">
+        <div class="feature__label">痛みの少ない<br>優しい施術</div>
+      </div>
+    </div>
+
+    <!-- price -->
+    <div class="price-block">
+      <div class="price-block__head">
+        限定価格！通常料金<span class="strike">14,200円</span>のところ
+      </div>
+      <div class="price-line">
+        <div class="price-line__limit"><span class="a1">初回</span><span class="a2">限定</span></div>
+        <div class="price-line__value"><span class="num">3,980</span><span class="yen">円</span></div>
+        <div class="price-line__badge"><span class="b1">72%</span><span class="b2">OFF</span></div>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="cta-stack">
+      <div class="cta-mini">3分で予約完了</div>
+      <a class="btn-wide btn-wide--line" href="https://lin.ee/A3R7j9y" target="_blank" rel="noopener">
+        <span class="btn-wide__icon btn-wide__icon--line"><img src="ds/icon-line.svg" alt=""></span>
+        <span>LINEで無料相談する</span>
+        <span class="chev">›</span>
+      </a>
+      <div class="cta-mini">ホームページを見たとお伝えください</div>
+      <a class="btn-wide btn-wide--tel" href="tel:0583713205">
+        <span class="btn-wide__icon btn-wide__icon--tel"><img src="ds/icon-phone.svg" alt=""></span>
+        <span>今すぐ電話予約する</span>
+        <span class="chev">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ Concerns ============ -->
+  <section class="sec sec--paper" data-screen-label="Concerns">
+    <div class="sec-head">
+      <span class="sec-head__tag">CHECK</span>
+      <div class="sec-head__title">
+        あなたは脊柱管狭窄症で<br>
+        <span class="hl">こんな悩み</span>はありませんか？
+      </div>
+    </div>
+
+    <ul class="concern-list concern-list--orange">
+      <li>歩くだけで足が痛くて、買い物も満足にできない</li>
+      <li>台所に立って家事をすると太ももから痺れてくる</li>
+      <li>もう骨が変形しているから手術しかない…</li>
+    </ul>
+
+    <div class="thinking">
+      <div class="thinking__photo">
+        <img id="worry-photo" src="images/hero-back.png" alt="悩む女性">
+      </div>
+      <div class="thinking__bubbles">
+        <div class="bubble-cloud">注射や運動をしても<br><span class="red">改善しない…</span></div>
+        <div class="bubble-cloud">最終的に<span class="red">手術を勧められた</span></div>
+        <div class="bubble-cloud">本当はもっと<span class="red">自由に歩きたい</span></div>
+      </div>
+    </div>
+
+    <div class="arrow-banner"><span class="arrow-banner__chip">実は…</span></div>
+
+    <div class="origin">
+      <div class="origin__line1">多くの方が脊柱管狭窄症に苦しみ、</div>
+      <div class="origin__line2">注射や運動をしても改善しない理由は</div>
+      <div class="origin__keyword">根本的な原因</div>
+      <div class="origin__after">にアプローチできていないから。</div>
+      <div class="origin__caption">
+        症状の根本的な原因に対してアプローチできていないから改善しないのです。
+      </div>
+    </div>
+
+    <div class="promise-final">
+      <span class="promise-final__pre">どこに行っても良くならないと諦めているなら</span>
+      <div class="promise-final__chips">
+        <span class="promise-final__chip">手術なし</span>
+        <span class="promise-final__x">×</span>
+        <span class="promise-final__chip">痛みの少ない施術</span>
+      </div>
+      <div class="promise-final__name">脊柱管狭窄症専門</div>
+      <div class="promise-final__brand">くおん堂鍼灸整骨院</div>
+      <div class="promise-final__cta">一度試してみてください！</div>
+    </div>
+  </section>
+
+  <!-- ============ Origin / Cause ============ -->
+  <section class="sec sec--cream1" data-screen-label="Cause">
+    <div class="sec-head">
+      <span class="sec-head__tag">POINT</span>
+      <div class="sec-head__title">
+        <span class="uline">そもそも痛みの原因とは？</span>
+      </div>
+    </div>
+    <div class="origin" style="margin-top:0">
+      <div class="origin__line1">手術が必要なくらいの</div>
+      <div class="origin__line2">重度の脊柱管狭窄症</div>
+      <div class="origin__line1">元の原因を辿ると</div>
+      <div class="origin__keyword">背骨の歪み・筋肉のコリ</div>
+      <div class="origin__after">にあります。</div>
+      <div class="origin__caption">
+        重度であればあるほど歪みや負担が身体に積み重なり、症状も重症化していく悪循環になってしまいます。
+      </div>
+    </div>
+
+    <div class="arrow-banner" style="margin-top:24px"><span class="arrow-banner__chip">結果的に</span></div>
+
+    <div class="recovery">
+      <div class="recovery__photo">
+        <img id="recovery-photo" src="images/voice-1.png" alt="笑顔の患者様">
+      </div>
+      <div class="recovery__tag">くおん堂鍼灸整骨院なら！</div>
+      <div class="recovery__head">
+        重度の<br>
+        脊柱管狭窄症でも<br>
+        痛みや痺れを<br>
+        感じることなく<br>
+        <span class="green-u">自分の足で歩ける</span><br>
+        <span class="green-u">日常を取り戻せます</span>
+      </div>
+      <div style="clear:both"></div>
+    </div>
+  </section>
+
+  <!-- ============ Testimonials ============ -->
+  <section class="sec sec--paper" data-screen-label="Testimonials">
+    <div class="testi-head">
+      <span class="testi-head__tag">VOICE</span>
+      <div class="testi-head__title">
+        <span class="num">54,329</span>人もの<br>改善実績
+      </div>
+    </div>
+
+    <div class="testi">
+      <div class="testi__photo">
+        <img id="t1" src="images/voice-1.jpg" alt="お客様1">
+      </div>
+      <div class="testi__meta"><span class="age">60代 女性</span></div>
+      <div class="testi__title">これでよくなるの？と思うくらいの<br>やさしい刺激で痛みがなくなりました</div>
+      <div class="testi__body">悩んでいた痛みがなくなりました。その場で変化を感じることができてビックリです！</div>
+    </div>
+
+    <div class="testi">
+      <div class="testi__photo">
+        <img id="t2" src="images/voice-t2.jpg" alt="お客様2">
+      </div>
+      <div class="testi__meta"><span class="age">50代 女性</span></div>
+      <div class="testi__title">趣味の山登りも諦めていたのが<br>希望が見えています</div>
+      <div class="testi__body">今自分が悩んでいる身体の不調が解決できて本当に安心できています。身体の不調のせいで山登りなんてできないと諦めていましたが、自分のやりたいことができるという希望が見えています。</div>
+    </div>
+
+    <div class="testi">
+      <div class="testi__photo">
+        <img id="t3" src="images/voice-t3.jpg" alt="お客様3">
+      </div>
+      <div class="testi__meta"><span class="age">70代 女性</span></div>
+      <div class="testi__title">3mも歩けなかったのが<br>週5でゲートボールができるように</div>
+      <div class="testi__body">太ももの裏が強く痺れて3メートルも歩けなかったのが、ここで治してもらってからは週5ゲートボール週2でグランドゴルフが出来るようになっています。</div>
+    </div>
+
+    <div class="testi">
+      <div class="testi__photo">
+        <img id="t4" src="images/voice-t4.jpg" alt="お客様4">
+      </div>
+      <div class="testi__meta"><span class="age">40代 女性</span></div>
+      <div class="testi__title">年齢的にも仕方ないと思っていましたが<br>今は痛みを忘れて日常生活が送れています</div>
+      <div class="testi__body">常に腰が痛くて、もう年齢的にも仕方ないと思っていましたが、今は快適に痛みを忘れて日常生活を送るようになっています。</div>
+    </div>
+  </section>
+
+  <!-- ============ Recommendation ============ -->
+  <section class="sec sec--cream2 recom-section" data-screen-label="Recommendation">
+    <h2 class="recom-section__title">推薦の声をご紹介します</h2>
+
+    <div class="recom-card-v2">
+      <div>
+        <div class="recom-card-v2__text">患者様を第一に考える姿勢に、信頼を寄せています。</div>
+        <div class="recom-card-v2__rule"></div>
+        <div class="recom-card-v2__role">あさの内科</div>
+        <div class="recom-card-v2__name">浅野 昇悟先生</div>
+      </div>
+      <div class="recom-card-v2__photo">
+        <img id="recom-1" src="images/recom-asano.png" alt="浅野先生">
+      </div>
+    </div>
+
+    <div class="recom-card-v2">
+      <div>
+        <div class="recom-card-v2__text">技術力も知識も豊富。自信を持って推薦します。</div>
+        <div class="recom-card-v2__rule"></div>
+        <div class="recom-card-v2__role">DRT創始者</div>
+        <div class="recom-card-v2__name">上原 宏先生</div>
+      </div>
+      <div class="recom-card-v2__photo">
+        <img id="recom-2" src="images/recom-uehara.png" alt="上原先生">
+      </div>
+    </div>
+
+    <div class="recom-card-v2">
+      <div>
+        <div class="recom-card-v2__text">原因を見極め、改善に導く技術は圧巻です。</div>
+        <div class="recom-card-v2__rule"></div>
+        <div class="recom-card-v2__role">産後骨盤矯正の第一人者</div>
+        <div class="recom-card-v2__name">廣田 岳士先生</div>
+      </div>
+      <div class="recom-card-v2__photo">
+        <img id="recom-3" src="images/recom-hirota.png" alt="廣田先生">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="sec sec--paper" data-screen-label="Steps">
+    <div class="steps-intro">
+      <div class="steps-intro__pre">重症の脊柱管狭窄症を<br>治すための</div>
+      <div class="steps-intro__head">3ステップ</div>
+    </div>
+
+    <div class="step">
+      <div class="step__chip">STEP 01</div>
+      <div class="step__title">カウンセリング<br>日常の生活からどこに原因があるのか探します</div>
+      <div class="step__photo">
+        <img id="step1-photo" src="images/step1-spine.jpg" alt="カウンセリング風景">
+      </div>
+      <div class="step__body">
+        根本原因を明確にするために、身体の歪みや不具合がどこに隠れているのかカウンセリングで探っていきます。
+      </div>
+    </div>
+    <div class="step__arrow">▼</div>
+
+    <div class="step">
+      <div class="step__chip">STEP 02</div>
+      <div class="step__title">身体の異常を検査で明確にする</div>
+      <div class="step__photo">
+        <img id="step2-photo" src="images/step2-stretch.png" alt="検査風景">
+      </div>
+      <div class="step__body">
+        カウンセリングで問題点となるものをピックアップできたら、実際に身体の動きや左右差の状態を見るために検査していきます。
+      </div>
+    </div>
+    <div class="step__arrow">▼</div>
+
+    <div class="step">
+      <div class="step__chip">STEP 03</div>
+      <div class="step__title">痛みの少ない背骨や筋肉への施術で<br>問題を取り除く</div>
+      <div class="step__photo">
+        <img id="step3-photo" src="images/step3-treat.png" alt="施術風景">
+      </div>
+      <div class="step__body">
+        ボキボキや強い指圧ではなく、優しい施術で身体の歪みを整えていきます。痛みの少ない施術なので、痛みが苦手な方でも安心して受けていただけます。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTRUCTOR / TRUST ============ -->
+  <section class="sec sec--cream1" data-screen-label="Instructor">
+    <div class="instructor-block">
+      <h2 class="instructor-block__head">講師としても信頼されています</h2>
+
+      <div class="instructor-block__photo">
+        <img id="instructor-photo" src="images/instructor.png" alt="講師として技術を教える院長">
+      </div>
+
+      <p class="instructor-block__lede">
+        院長は全国の施術家に<br>
+        技術を教える<span class="em-mark">“</span><span class="em">指導者</span><span class="em-mark">”</span>です。
+      </p>
+
+      <div class="instructor-block__frame">
+        <p class="instructor-block__quote">
+          現場を知るプロたちにも<br>
+          選ばれる技術力だから、<br>
+          安心して通えます。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Final CTA ============ -->
+  <section class="sec sec--final" data-screen-label="FinalCTA">
+    <div class="ribbon">毎月<span class="big">5</span>名様限定</div>
+
+    <div class="features" style="margin-top:14px">
+      <div class="feature">
+        <img id="feat-3" src="images/step1-spine.jpg" alt="施術風景">
+        <div class="feature__label">根本原因への<br>アプローチ</div>
+      </div>
+      <div class="features__plus">+</div>
+      <div class="feature">
+        <img id="feat-4" src="images/step3-treat.png" alt="優しい施術">
+        <div class="feature__label">痛みの少ない<br>優しい施術</div>
+      </div>
+    </div>
+
+    <div class="price-block">
+      <div class="price-block__head">
+        限定価格！通常料金<span class="strike">14,200円</span>のところ
+      </div>
+      <div class="price-line">
+        <div class="price-line__limit"><span class="a1">初回</span><span class="a2">限定</span></div>
+        <div class="price-line__value"><span class="num">3,980</span><span class="yen">円</span></div>
+        <div class="price-line__badge"><span class="b1">72%</span><span class="b2">OFF</span></div>
+      </div>
+    </div>
+
+    <div class="cta-stack">
+      <div class="cta-mini">3分で予約完了</div>
+      <a class="btn-wide btn-wide--line" href="https://lin.ee/A3R7j9y" target="_blank" rel="noopener">
+        <span class="btn-wide__icon btn-wide__icon--line"><img src="ds/icon-line.svg" alt=""></span>
+        <span>LINEで無料相談する</span>
+        <span class="chev">›</span>
+      </a>
+      <div class="cta-mini">ホームページを見たとお伝えください</div>
+      <a class="btn-wide btn-wide--tel" href="tel:0583713205">
+        <span class="btn-wide__icon btn-wide__icon--tel"><img src="ds/icon-phone.svg" alt=""></span>
+        <span>今すぐ電話予約する</span>
+        <span class="chev">›</span>
+      </a>
+    </div>
+
+  </section>
+
+  <!-- ============ Shop Info ============ -->
+  <section class="shop-info" data-screen-label="ShopInfo">
+    <table class="info-table">
+      <thead>
+        <tr>
+          <th>受付時間</th>
+          <th>月</th>
+          <th>火</th>
+          <th>水</th>
+          <th>木</th>
+          <th>金</th>
+          <th>土</th>
+          <th>日</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th>9:00〜<br>12:30</th>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td>×</td>
+        </tr>
+        <tr>
+          <th>14:30〜<br>19:00</th>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td class="dot">●</td>
+          <td><span class="small">13:30<br>〜<br>17:00</span></td>
+          <td>×</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="shop-info__parking">駐車場はあさの内科さん駐車場をご利用ください。</p>
+
+    <div class="shop-info__building">
+      <img src="images/asano-building.jpg" alt="あさの内科 外観">
+    </div>
+
+    <h2 class="shop-info__title">くおん堂鍼灸整骨院</h2>
+
+    <div class="shop-info__map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3251.914559650035!2d136.8556229!3d35.4073683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x600307f24f568dd9%3A0x5113981d1dbb803e!2z44GP44GK44KT5aCC6Y2854G45o6l6aqo6Zmi!5e0!3m2!1sja!2sjp!4v1780103146385!5m2!1sja!2sjp" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="くおん堂鍼灸整骨院 地図"></iframe>
+    </div>
+
+    <table class="shop-detail">
+      <tbody>
+        <tr>
+          <th>住所</th>
+          <td>各務原市蘇原希望町4丁目31-1<br>あさの内科敷地内</td>
+        </tr>
+        <tr>
+          <th>休診日</th>
+          <td>日曜日・祝日</td>
+        </tr>
+        <tr>
+          <th>電話番号</th>
+          <td>058-371-3205</td>
+        </tr>
+        <tr>
+          <th>お支払い方法</th>
+          <td>現金、各種クレジットカード、QRコード決済</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="endnote">
+      <img src="images/logo.gif" alt="くおん堂" style="width:88px;height:88px;display:block;margin:18px auto 10px;">
+      くおん堂鍼灸整骨院 — 脊柱管狭窄症専門の整体院
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }});
+  }, { threshold: .15 });
+  document.querySelectorAll('.testi, .step, .recom-card, .recovery, .promise-final, .laurel-row, .price-block').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
